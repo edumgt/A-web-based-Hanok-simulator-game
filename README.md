@@ -80,6 +80,24 @@ npm run build
 npm run lint
 ```
 
+### AWS S3 순수 정적 호스팅 배포 (백엔드 서버 불필요)
+본 프로젝트는 백엔드 API나 Node.js 서버 없이 브라우저에서 100% 단독 실행되도록 구성되어 있으며, 빌드 시 상대 경로(`./assets/...`)를 사용하므로 **AWS S3 버킷 루트** 또는 **서브 폴더(Prefix)** 어디에 올려도 즉시 동작합니다.
+
+```bash
+# 1. AWS S3 전용 정적 번들 빌드 (dist/ 생성)
+npm run build:s3
+
+# 2. (선택) AWS CLI로 S3 버킷에 캐시 헤더와 함께 바로 업로드
+S3_BUCKET=your-s3-bucket-name npm run deploy:s3
+# 서브 폴더에 올릴 경우:
+S3_BUCKET=your-s3-bucket-name S3_PREFIX=hanok-studio npm run deploy:s3
+```
+
+**AWS S3 콘솔 수동 업로드 설정**:
+1. `npm run build:s3` 실행 후 생성된 `dist/` 폴더 내부 파일(`index.html`, `assets/`)을 S3 버킷에 업로드합니다.
+2. S3 버킷 **속성(Properties) → 정적 웹 사이트 호스팅(Static website hosting)** 을 활성화하고 인덱스 문서(Index document)와 오류 문서(Error document)에 `index.html` 을 지정합니다.
+3. **퍼블릭 액세스 차단 해제** 후 버킷 정책에 `s3:GetObject` 읽기 권한을 부여하면 별도 서버 없이 즉시 접속할 수 있습니다.
+
 ## 조작 방법 및 단축키
 
 | 동작 | 마우스 / UI 조작 | 단축키 |
@@ -95,11 +113,13 @@ npm run lint
 
 ```text
 ├── docs/screenshots/             # README 수록 실제 앱 주요 화면 캡처 (3종)
+├── scripts/
+│   └── deploy-s3.sh              # AWS S3 정적 호스팅 원클릭 업로드 스크립트
 ├── src/
 │   ├── App.tsx                   # 메인 애플리케이션 셸 & 스튜디오 마크업
 │   ├── main.tsx                  # React 엔트리 포인트
 │   ├── koreaSatelliteTerrain.js  # WGS84 실측 해안선·산맥 음영기복·위성 지형 프로시저럴 렌더러
-│   ├── koreaModernMapData.js     # 15개 도시·국립공원 데이터 및 지역별 스튜디오 프리셋 매핑
+│   ├── koreaModernMapData.js     # 16개 도시·국립공원 데이터 및 지역별 스튜디오 프리셋 매핑
 │   ├── koreaMapI18n.js           # 5개국어(한·영·중·일·스페인어) 번역 사전
 │   ├── koreaMapMarkup.js         # 전국 지도 SVG, LNB 오프캔버스, 상단바 마크업
 │   ├── koreaMapEngine.js         # 전국 지도 인터랙션, 검색, 레이어·언어·테마 상태 엔진
@@ -155,6 +175,21 @@ npm run build
 npm run lint
 ```
 
+### Pure AWS S3 Static Deployment (Zero Backend Required)
+This app runs 100% client-side in the browser with no backend API or Node.js server. Production builds use relative asset paths (`./assets/...`), so the `dist/` bundle works at either an S3 bucket root or any S3 subfolder/prefix.
+
+```bash
+# Build static S3 bundle into dist/
+npm run build:s3
+
+# Upload to AWS S3 with optimal Cache-Control headers
+S3_BUCKET=your-s3-bucket-name npm run deploy:s3
+# Optional subfolder prefix:
+S3_BUCKET=your-s3-bucket-name S3_PREFIX=hanok-studio npm run deploy:s3
+```
+
+To upload manually via the AWS S3 Console, upload the contents of `dist/` (`index.html` and `assets/`), enable **Static website hosting**, and set both Index document and Error document to `index.html`.
+
 ## Controls & Shortcuts
 
 | Action | Mouse / UI Control | Shortcut |
@@ -168,5 +203,5 @@ npm run lint
 
 ## Tech Stack
 - **Frontend**: React 19, TypeScript, Vanilla HTML5 2D Canvas & SVG GIS Engine
-- **Build Tooling**: Vite 6, Tailwind CSS 4 / Custom Design Tokens
+- **Build Tooling**: Vite 8 (Rolldown), relative-path static bundle ready for AWS S3 / CloudFront / GitHub Pages
 - **Rendering**: Depth-sorted 2:1 dimetric painter's algorithm, procedural satellite hillshading, and 60fps spring-physics placement animations
