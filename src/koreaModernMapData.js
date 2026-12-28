@@ -520,6 +520,38 @@ export const MODERN_CITIES_REGISTRY = {
       { id: 'future_city', label: '스마트 행정도시', era: 'future' }
     ]
   },
+  chungju: {
+    id: 'chungju',
+    name: '충주 중앙탑 (Jungangtap)',
+    nameShort: '충주 중앙탑',
+    hanja: '忠州 塔坪里 七層石塔 • 國寶 第6號',
+    tier: '한반도 중앙 사적공원 · 남한강 야경 관광지',
+    population: '연 180만명 방문',
+    area: '충북 충주시 중앙탑면',
+    region: 'chungcheong',
+    regionName: '충청권 (충북 충주)',
+    status: 'ready',
+    statusBadge: '🗼 스튜디오 탐방 가능',
+    coords: { x: 426, y: 593 },
+    icon: '🗼',
+    ktx: ['중부내륙선 KTX-이음 충주역', '평택제천고속도로 북충주IC'],
+    airports: ['청주국제공항 (55분 연계)'],
+    tagline: '국보 제6호 탑평리 칠층석탑 • 남한강 탄금호와 무지개길 야경 명소',
+    desc: '통일신라 시대 한반도의 정중앙에 세워진 국보 제6호 충주 탑평리 칠층석탑(높이 14.5m)을 품은 대표 역사·수변 관광지입니다. 남한강 탄금호를 가로지르는 무지개길(탄금호 야경 명소), 의상대여소, 충주박물관, 조정체험학교와 고구려비 전시관이 어우러진 충북 최고의 휴식·문화 명소입니다.',
+    stats: [
+      { label: '주요 명소', value: '탑평리 칠층석탑 • 탄금호 무지개길 • 충주박물관' },
+      { label: '특화 지형', value: '남한강 탄금호 수변 & 중앙탑 잔디광장' }
+    ],
+    eras: [
+      { id: 'joseon', label: '🏯 중앙탑 & 강변', sub: '석탑 사적공원 & 수변 한옥', preset: 'riverside' },
+      { id: 'modern', label: '🗼 탄금호 무지개길', sub: '수변 산책 & 문화공원', preset: 'village' }
+    ],
+    presets: [
+      { id: 'riverside', label: '탄금호·중앙탑 수변', era: 'joseon' },
+      { id: 'village', label: '남한강 문화마을', era: 'joseon' },
+      { id: 'meadow', label: '중앙탑 조각공원', era: 'joseon' }
+    ]
+  },
   gyeongju: {
     id: 'gyeongju',
     name: '경주시 (Gyeongju)',

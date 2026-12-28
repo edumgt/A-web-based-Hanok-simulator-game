@@ -125,15 +125,15 @@ export const KOREA_MAP_MARKUP = `
           <div class="lnb-nav-list" role="tablist" aria-label="권역 선택">
             <button type="button" class="lnb-nav-item map-filter-pill active" data-filter="all">
               <span class="lnb-nav-label">전국 전체</span>
-              <span class="lnb-nav-count">16</span>
+              <span class="lnb-nav-count">17</span>
             </button>
             <button type="button" class="lnb-nav-item map-filter-pill" data-filter="capital">
               <span class="lnb-nav-label">수도권 (서울·인천·송도·수원)</span>
               <span class="lnb-nav-count">4</span>
             </button>
             <button type="button" class="lnb-nav-item map-filter-pill" data-filter="chungcheong">
-              <span class="lnb-nav-label">충청·세종 (대전·세종)</span>
-              <span class="lnb-nav-count">2</span>
+              <span class="lnb-nav-label">충청·세종 (대전·세종·충주)</span>
+              <span class="lnb-nav-count">3</span>
             </button>
             <button type="button" class="lnb-nav-item map-filter-pill" data-filter="yeongnam">
               <span class="lnb-nav-label">영남권 (부산·대구·경주)</span>
@@ -532,6 +532,16 @@ export const KOREA_MAP_MARKUP = `
             <g class="city-label-banner" transform="translate(-94, -4)">
               <rect class="pin-banner-bg" x="0" y="-10" width="86" height="19" rx="4" stroke="#10b981" stroke-width="1"/>
               <text class="pin-banner-text" x="8" y="3" font-size="10" font-weight="600">🏛️ 세종특별자치시</text>
+            </g>
+          </g>
+
+          <!-- 8B. CHUNGJU JUNGANGTAP (37.02N, 127.87E -> 426, 593) -->
+          <g class="map-city-pin" data-city-id="chungju" transform="translate(426, 593)" cursor="pointer">
+            <circle cx="0" cy="0" r="5.8" fill="#f59e0b"/>
+            <circle cx="0" cy="0" r="2.6" fill="#ffffff"/>
+            <g class="city-label-banner" transform="translate(14, 14)">
+              <rect class="pin-banner-bg" x="0" y="-10" width="90" height="19" rx="4" stroke="#f59e0b" stroke-width="1"/>
+              <text class="pin-banner-text" x="8" y="3" font-size="10" font-weight="600">🗼 충주 중앙탑</text>
             </g>
           </g>
 

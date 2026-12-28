@@ -45,7 +45,7 @@ export const MAP_UI_TRANSLATIONS = {
     filters: {
       all: '전국 전체',
       capital: '수도권 (서울·인천·송도·수원)',
-      chungcheong: '충청·세종 (대전·세종)',
+      chungcheong: '충청·세종 (대전·세종·충주)',
       yeongnam: '영남권 (부산·대구·경주)',
       honam: '호남권 (광주·전주·변산)',
       gangwon: '강원권 (강릉·영월)',
@@ -126,7 +126,7 @@ export const MAP_UI_TRANSLATIONS = {
     filters: {
       all: 'Nationwide',
       capital: 'Capital Area (Seoul·Incheon·Songdo)',
-      chungcheong: 'Chungcheong & Sejong',
+      chungcheong: 'Chungcheong (Daejeon·Sejong·Chungju)',
       yeongnam: 'Yeongnam',
       honam: 'Honam & Byeonsan',
       gangwon: 'Gangwon (Gangneung·Yeongwol)',
@@ -207,7 +207,7 @@ export const MAP_UI_TRANSLATIONS = {
     filters: {
       all: '全国全部',
       capital: '首都圈 (首尔/仁川/松岛/水原)',
-      chungcheong: '忠清·世宗',
+      chungcheong: '忠清·世宗 (大田/世宗/忠州)',
       yeongnam: '岭南圈 (釜山/大邱/庆州)',
       honam: '湖南圈 (光州/全州/边山)',
       gangwon: '江原圈 (江陵/宁越)',
@@ -288,7 +288,7 @@ export const MAP_UI_TRANSLATIONS = {
     filters: {
       all: '全国すべて',
       capital: '首都圏 (ソウル/仁川/松島/水原)',
-      chungcheong: '忠清・世宗',
+      chungcheong: '忠清・世宗 (大田・世宗・忠州)',
       yeongnam: '嶺南圏 (釜山/大邱/慶州)',
       honam: '湖南圏 (光州/全州/辺山)',
       gangwon: '江原圏 (江陵・寧越)',
@@ -369,7 +369,7 @@ export const MAP_UI_TRANSLATIONS = {
     filters: {
       all: 'Todo el País',
       capital: 'Área Capital (Seúl·Songdo)',
-      chungcheong: 'Chungcheong y Sejong',
+      chungcheong: 'Chungcheong (Daejeon·Sejong·Chungju)',
       yeongnam: 'Yeongnam',
       honam: 'Honam y Byeonsan',
       gangwon: 'Gangwon (Gangneung·Yeongwol)',
@@ -1245,6 +1245,113 @@ export const CITY_LOCALIZATIONS = {
       ],
       eras: [{ id: 'future', label: '🚀 Capital Inteligente', sub: 'Ciudad Verde', preset: 'future_city' }],
       presets: [{ id: 'future_city', label: 'Ciudad Administrativa', era: 'future' }]
+    }
+  },
+  chungju: {
+    ko: { pinLabel: '🗼 충주 중앙탑' },
+    en: {
+      pinLabel: '🗼 Chungju Jungangtap',
+      name: 'Chungju Jungangtap Historic Park',
+      nameShort: 'Jungangtap',
+      tier: 'National Treasure No. 6 • Namhan River Park',
+      population: '1.8M Visitors/yr',
+      regionName: 'Chungcheong (Chungju)',
+      statusBadge: '🗼 Studio Ready',
+      ktx: ['Jungbu Naeryuk KTX-Eum Chungju Sta.', 'Pyeongtaek–Jecheon Expwy'],
+      airports: ['Cheongju Int\'l (55 min link)'],
+      tagline: 'Tappyeong-ri 7-Story Stone Pagoda • Tangeumho Rainbow Walkway',
+      desc: 'Built at the geographical center of the Korean Peninsula during the Unified Silla era, the 14.5m Tappyeong-ri Seven-Story Stone Pagoda (National Treasure No. 6) anchors this scenic riverside park alongside the illuminated Tangeumho Rainbow Walkway and Chungju Museum.',
+      stats: [
+        { label: 'Landmarks', value: '7-Story Pagoda • Rainbow Walkway • Chungju Museum' },
+        { label: 'Terrain', value: 'Namhan River Tangeumho & Sculpture Lawn' }
+      ],
+      eras: [
+        { id: 'joseon', label: '🏯 Pagoda & River', sub: 'Historic Park & Hanok', preset: 'riverside' },
+        { id: 'modern', label: '🗼 Tangeumho Night', sub: 'Lakeside Promenade', preset: 'village' }
+      ],
+      presets: [
+        { id: 'riverside', label: 'Tangeumho Waterfront', era: 'joseon' },
+        { id: 'village', label: 'Namhan River Village', era: 'joseon' },
+        { id: 'meadow', label: 'Sculpture Lawn Park', era: 'joseon' }
+      ]
+    },
+    zh: {
+      pinLabel: '🗼 忠州中央塔',
+      name: '忠州 中央塔史迹公园 (Jungangtap)',
+      nameShort: '忠州中央塔',
+      tier: '韩国国宝第6号 · 南汉江夜景胜地',
+      population: '年访客180万人次',
+      regionName: '忠清圈 (忠北忠州)',
+      statusBadge: '🗼 可进入工作室探索',
+      ktx: ['中部内陆线 KTX-Eum 忠州站', '平泽堤川高速北忠州IC'],
+      airports: ['清州国际机场 (55分钟)'],
+      tagline: '国宝第6号塔坪里七层石塔 • 弹琴湖彩虹步道夜景名胜',
+      desc: '矗立于统一新罗时期韩半岛正中央的国宝第6号塔坪里七层石塔(高14.5m)，与南汉江弹琴湖彩虹步道、忠州博物馆及雕塑公园交相辉映，是忠北最具代表性的历史滨水观光胜地。',
+      stats: [
+        { label: '主要名胜', value: '塔坪里七层石塔 • 弹琴湖彩虹路 • 忠州博物馆' },
+        { label: '特色地形', value: '南汉江弹琴湖水岸与草坪广场' }
+      ],
+      eras: [
+        { id: 'joseon', label: '🏯 中央塔与江畔', sub: '石塔史迹公园与韩屋', preset: 'riverside' },
+        { id: 'modern', label: '🗼 弹琴湖彩虹路', sub: '滨水步道与文化公园', preset: 'village' }
+      ],
+      presets: [
+        { id: 'riverside', label: '弹琴湖·中央塔水岸', era: 'joseon' },
+        { id: 'village', label: '南汉江文化村', era: 'joseon' },
+        { id: 'meadow', label: '中央塔雕塑公园', era: 'joseon' }
+      ]
+    },
+    ja: {
+      pinLabel: '🗼 忠州・中央塔',
+      name: '忠州 中央塔史跡公園 (Jungangtap)',
+      nameShort: '忠州中央塔',
+      tier: '国宝第6号・南漢江の夜景名所',
+      population: '年間180万人来訪',
+      regionName: '忠清圏 (忠北・忠州)',
+      statusBadge: '🗼 スタジオ探索可能',
+      ktx: ['中部内陸線 KTX-イウム 忠州駅', '平沢堤川高速道路 北忠州IC'],
+      airports: ['清州国際空港 (連絡55分)'],
+      tagline: '国宝第6号 塔坪里七重石塔 • 弾琴湖レインボーロード夜景スポット',
+      desc: '統一新羅時代に韓半島の中央に建てられた国宝第6号・塔坪里七重石塔(高さ14.5m)を中心に、南漢江・弾琴湖の水辺遊歩道レインボーロード、忠州博物館、彫刻公園が広がる人気の歴史観光地です。',
+      stats: [
+        { label: '主要名所', value: '塔坪里七重石塔 • 弾琴湖レインボーロード • 忠州博物館' },
+        { label: '特化地形', value: '南漢江弾琴湖の水辺＆芝生広場' }
+      ],
+      eras: [
+        { id: 'joseon', label: '🏯 中央塔＆川辺', sub: '石塔史跡公園・韓屋', preset: 'riverside' },
+        { id: 'modern', label: '🗼 弾琴湖レインボー', sub: '水辺散策・文化公園', preset: 'village' }
+      ],
+      presets: [
+        { id: 'riverside', label: '弾琴湖・中央塔水辺', era: 'joseon' },
+        { id: 'village', label: '南漢江の文化村', era: 'joseon' },
+        { id: 'meadow', label: '中央塔彫刻公園', era: 'joseon' }
+      ]
+    },
+    es: {
+      pinLabel: '🗼 Jungangtap',
+      name: 'Parque Histórico Jungangtap de Chungju',
+      nameShort: 'Jungangtap',
+      tier: 'Tesoro Nacional N.º 6 • Río Namhan',
+      population: '1.8M visitas/año',
+      regionName: 'Chungcheong (Chungju)',
+      statusBadge: '🗼 Estudio Disponible',
+      ktx: ['Estación Chungju KTX-Eum'],
+      airports: ['Aerop. Cheongju (55 min)'],
+      tagline: 'Pagoda de Siete Pisos de Tappyeong-ri • Paseo Arcoíris de Tangeumho',
+      desc: 'Ubicada en el centro geográfico de Corea desde la dinastía Silla Unificada, la pagoda de 14.5 m (Tesoro Nacional N.º 6) domina este parque fluvial junto al paseo iluminado de Tangeumho y el Museo de Chungju.',
+      stats: [
+        { label: 'Hitos', value: 'Pagoda de 7 Pisos • Paseo Arcoíris • Museo Chungju' },
+        { label: 'Terreno', value: 'Lago Tangeumho y Parque de Esculturas' }
+      ],
+      eras: [
+        { id: 'joseon', label: '🏯 Pagoda y Río', sub: 'Parque Histórico y Hanok', preset: 'riverside' },
+        { id: 'modern', label: '🗼 Lago Tangeumho', sub: 'Paseo Nocturno', preset: 'village' }
+      ],
+      presets: [
+        { id: 'riverside', label: 'Ribera de Tangeumho', era: 'joseon' },
+        { id: 'village', label: 'Aldea del Río Namhan', era: 'joseon' },
+        { id: 'meadow', label: 'Parque de Esculturas', era: 'joseon' }
+      ]
     }
   },
   gyeongju: {

@@ -19,6 +19,7 @@ const CITY_DMS_COORDS = {
   gwangju: `35°09'36"N · 126°51'05"E`,
   suwon: `37°15'49"N · 127°01'43"E`,
   sejong: `36°28'48"N · 127°17'20"E`,
+  chungju: `37°01'07"N · 127°51'59"E`,
   gyeongju: `35°51'22"N · 129°13'29"E`,
   jeonju: `35°49'27"N · 127°08'53"E`,
   byeonsan: `35°37'48"N · 126°31'48"E`,
@@ -498,6 +499,7 @@ class KoreaMapEngine {
       songdo: 14,
       daegu: -16,
       sejong: -4,
+      chungju: 14,
       suwon: 6,
       jeonju: 6
     };
